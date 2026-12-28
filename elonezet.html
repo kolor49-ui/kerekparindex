@@ -19,9 +19,11 @@
         </button>
       </div>
       <nav class="menu" id="menu">
-        <a href="/elonezet">Hirdetések</a>
-        <a href="/elonezet?lista=licitek">Licitek</a>
-        <a href="/">Mostani Kerékpárindex</a>
+        <a href="#lista" data-soon>Hogyan működik?</a>
+        <a href="#lista" data-soon>Rólunk</a>
+        <a href="#lista" data-soon>Eladóknak</a>
+        <a href="#lista" data-soon>Regisztráció</a>
+        <a href="#lista" data-soon>Belépés</a>
       </nav>
     </header>
 
@@ -35,11 +37,13 @@
             </div>
             <h1>Hirdetés vagy<br /><span>élő licit.</span></h1>
             <p class="lede">
-              Böngéssz a fix áras bringák között, vagy nézd az élő liciteket. Ez előnézet, valódi feladás még nincs.
+              Böngéssz a jóváhagyott, fix áras hirdetések között, vagy indíts élő licitet. A
+              licitre bocsátót és a licitálót személyesen ellenőrizzük, hogy valódi bringákra
+              valódi ajánlatok érkezzenek.
             </p>
             <div class="hero-ctas">
               <button class="cta primary" type="button" id="sellHint">Eladnám a bringámat</button>
-              <a class="hero-link" href="#lista">Hirdetések</a>
+              <a class="hero-link" href="#lista" data-soon>Hogyan működik?</a>
             </div>
           </div>
         </div>
@@ -105,8 +109,12 @@
               <span class="tab-clock">1ó 18p<small>Hátralévő idő</small></span>
             </div>
             <div class="lot-body">
-              <h3>Bosch · Városi e-bike · <span>2023</span></h3>
-              <div class="meta"><span>Jelenlegi ár 512 000 Ft</span><span class="meta-loc">Budapest</span></div>
+              <h3>Bosch Városi e-bike <span>2023</span></h3>
+              <div class="meta"><span>E-bike · M</span><span class="meta-loc">Budapest</span></div>
+              <div class="row">
+                <div><div class="lbl">Aktuális ár</div><div class="price">512 000 Ft</div></div>
+                <span class="bids">Kereskedő</span>
+              </div>
             </div>
           </a>
           <a class="lot-card" href="/elonezet-adatlap?id=licit-kuota">
@@ -116,8 +124,12 @@
               <span class="tab-clock">3ó 40p<small>Hátralévő idő</small></span>
             </div>
             <div class="lot-body">
-              <h3>Kuota · Országúti · <span>2020</span></h3>
-              <div class="meta"><span>Jelenlegi ár 186 000 Ft</span><span class="meta-loc">Szeged</span></div>
+              <h3>Kuota Országúti <span>2020</span></h3>
+              <div class="meta"><span>Országúti · L</span><span class="meta-loc">Szeged</span></div>
+              <div class="row">
+                <div><div class="lbl">Aktuális ár</div><div class="price">186 000 Ft</div></div>
+                <span class="bids">Magán</span>
+              </div>
             </div>
           </a>
         </div>
@@ -160,6 +172,12 @@
 
       document.getElementById("sellHint").addEventListener("click", () => {
         alert("Ez előnézet. A feladás még nem él.");
+      });
+      document.querySelectorAll("[data-soon]").forEach((el) => {
+        el.addEventListener("click", (event) => {
+          event.preventDefault();
+          alert("Ez előnézet. Ez a rész később ugyanúgy működik.");
+        });
       });
     </script>
     <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>

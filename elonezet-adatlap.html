@@ -9,118 +9,216 @@
     <link rel="stylesheet" href="/css/elonezet.css" />
   </head>
   <body>
-    <p class="note">Előnézet · minta hirdetés · üzenet és hívás még nem él</p>
+    <p class="note">Előnézet · minta hirdetés</p>
     <header class="site-header">
       <div class="site-header-inner">
         <a class="logo" href="/elonezet">KERÉKPÁR<span>INDEX</span></a>
-        <a class="hero-link" href="/elonezet">Vissza</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menuBtn">
+          <span class="sr">Menü</span>
+          <i></i><i></i><i></i>
+        </button>
       </div>
+      <nav class="menu" id="menu">
+        <a href="/elonezet" data-soon>Hogyan működik?</a>
+        <a href="/elonezet" data-soon>Rólunk</a>
+        <a href="/elonezet" data-soon>Eladóknak</a>
+        <a href="/elonezet" data-soon>Regisztráció</a>
+        <a href="/elonezet" data-soon>Belépés</a>
+      </nav>
     </header>
 
-    <main class="detail" id="detail">
-      <a class="back" href="/elonezet">← Hirdetések</a>
-      <div class="lot-media">
-        <img id="photo" alt="" />
+    <main class="lot-shell">
+      <div class="lot-head">
+        <p class="kicker"><i class="dot-ad" id="kickerDot" aria-hidden="true"></i><span id="kicker">Hirdetés</span></p>
+        <h1 id="title"></h1>
+        <div class="facts" id="chips"></div>
       </div>
-      <h1 id="title"></h1>
-      <p class="price" id="price"></p>
-      <div class="facts" id="facts"></div>
-      <p class="hint" id="lead"></p>
-      <div class="seller">
-        <strong id="seller"></strong>
-        <span id="sellerNote"></span>
+
+      <div class="lot-back-row">
+        <a class="lot-back" id="back" href="/elonezet">Vissza</a>
+        <div class="lot-back-row__end">
+          <button class="lot-share" type="button" id="shareBtn">Megosztás</button>
+          <span class="lot-back-loc" id="city"></span>
+        </div>
       </div>
+
+      <div class="gal-wrap">
+        <div class="gal">
+          <div class="gal-item is-hero">
+            <img id="photo" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pc fold" id="factsFold">
+        <button class="fold-toggle" type="button" id="factsToggle" aria-expanded="false">
+          <span class="ft">
+            <h2>Adatok, felszereltség, leírás</h2>
+            <span class="pv" id="factsPreview"></span>
+          </span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="fbody">
+          <h3 class="sub">Adatok</h3>
+          <dl class="dl" id="facts"></dl>
+          <p class="desc" id="lead"></p>
+        </div>
+      </div>
+
+      <div class="pc bidbar">
+        <div class="top"><span class="tag" id="priceTag">Fix ár</span></div>
+        <span class="lbl" id="priceLbl">Ár</span>
+        <div class="bp-price" id="price"></div>
+      </div>
+
+      <div class="seller-card" id="sellerCard">
+        <div class="seller-face" id="sellerFace">K</div>
+        <div>
+          <strong>Eladó további hirdetései</strong>
+          <span id="sellerNote">Csak fix áras — licitek nélkül</span>
+        </div>
+        <span class="chev-r" aria-hidden="true">›</span>
+      </div>
+      <p class="preview-note">Ez előnézet. A beszélgetés, a hívás és a licit később ugyanúgy működik.</p>
     </main>
 
-    <div class="sticky-cta">
-      <button class="cta ghost" type="button" id="callBtn">Hívás</button>
-      <button class="cta primary" type="button" id="msgBtn">Üzenet</button>
+    <div class="ad-msg-formbar" id="chatBar" role="region" aria-label="AKTÍV chat az eladóval">
+      <div class="in">
+        <button class="cta" type="button" id="chatBtn">AKTÍV chat az eladóval</button>
+      </div>
     </div>
 
     <script>
       const ads = {
         giant: {
+          kind: "ad",
           photo: "/elonezet/kepek/aero.jpg",
           title: "Giant · Trekking · <span>2022</span>",
+          chips: ["Trekking", "M méret"],
           price: "289 000 Ft",
-          lead: "Fix áras minta hirdetés. A galéria, az üzenet és a hívás a későbbi lépésben jön.",
-          seller: "Kereskedő",
-          sellerNote: "Budapest · minta",
+          city: "Budapest",
+          lead: "Jó állapotú trekking bringa, városi és hétvégi használatra.",
+          seller: "K",
           facts: [["Típus", "Trekking"], ["Méret", "M"], ["Évjárat", "2022"], ["Város", "Budapest"]],
           back: "/elonezet",
         },
         rose: {
+          kind: "ad",
           photo: "/elonezet/kepek/rose.jpg",
           title: "Rose · Gravel · <span>2023</span>",
+          chips: ["Gravel", "L méret"],
           price: "419 000 Ft",
-          lead: "Fix áras minta hirdetés magánszemélytől.",
-          seller: "Magánszemély",
-          sellerNote: "Gödöllő · minta",
+          city: "Gödöllő",
+          lead: "Gravel bringa, vegyes útra.",
+          seller: "M",
           facts: [["Típus", "Gravel"], ["Méret", "L"], ["Évjárat", "2023"], ["Város", "Gödöllő"]],
           back: "/elonezet",
         },
         bosch: {
+          kind: "ad",
           photo: "/elonezet/kepek/city.jpg",
           title: "Bosch · Városi e-bike · <span>2024</span>",
+          chips: ["E-bike", "M méret"],
           price: "649 000 Ft",
-          lead: "Fix áras minta hirdetés.",
-          seller: "Kereskedő",
-          sellerNote: "Budapest · minta",
+          city: "Budapest",
+          lead: "Városi e-bike, Bosch rásegítéssel.",
+          seller: "K",
           facts: [["Típus", "E-bike"], ["Méret", "M"], ["Évjárat", "2024"], ["Város", "Budapest"]],
           back: "/elonezet",
         },
         gazelle: {
+          kind: "ad",
           photo: "/elonezet/kepek/trekking.jpg",
           title: "Gazelle · Trekking · <span>2021</span>",
+          chips: ["Trekking", "L méret"],
           price: "329 000 Ft",
-          lead: "Fix áras minta hirdetés.",
-          seller: "Kereskedő",
-          sellerNote: "Győr · minta",
+          city: "Győr",
+          lead: "Trekking bringa, napi használatra.",
+          seller: "K",
           facts: [["Típus", "Trekking"], ["Méret", "L"], ["Évjárat", "2021"], ["Város", "Győr"]],
           back: "/elonezet",
         },
         "licit-bosch": {
+          kind: "lot",
           photo: "/elonezet/kepek/city.jpg",
-          title: "Bosch · Városi e-bike · <span>2023</span>",
+          title: "Bosch Városi e-bike <span>2023</span>",
+          chips: ["E-bike", "M méret"],
           price: "512 000 Ft",
+          city: "Budapest",
           lead: "Élő licit minta. Hátralévő idő: 1 óra 18 perc.",
-          seller: "Kereskedő",
-          sellerNote: "Budapest · minta licit",
-          facts: [["Típus", "E-bike"], ["Állapot", "Élő licit"], ["Jelenlegi ár", "512 000 Ft"], ["Város", "Budapest"]],
+          seller: "K",
+          facts: [["Típus", "E-bike"], ["Méret", "M"], ["Évjárat", "2023"], ["Város", "Budapest"]],
           back: "/elonezet?lista=licitek",
         },
         "licit-kuota": {
+          kind: "lot",
           photo: "/elonezet/kepek/road.jpg",
-          title: "Kuota · Országúti · <span>2020</span>",
+          title: "Kuota Országúti <span>2020</span>",
+          chips: ["Országúti", "L méret"],
           price: "186 000 Ft",
+          city: "Szeged",
           lead: "Élő licit minta. Hátralévő idő: 3 óra 40 perc.",
-          seller: "Magánszemély",
-          sellerNote: "Szeged · minta licit",
-          facts: [["Típus", "Országúti"], ["Állapot", "Élő licit"], ["Jelenlegi ár", "186 000 Ft"], ["Város", "Szeged"]],
+          seller: "M",
+          facts: [["Típus", "Országúti"], ["Méret", "L"], ["Évjárat", "2020"], ["Város", "Szeged"]],
           back: "/elonezet?lista=licitek",
         },
       };
 
       const id = new URLSearchParams(location.search).get("id") || "giant";
       const ad = ads[id] || ads.giant;
+      const plainTitle = ad.title.replace(/<[^>]+>/g, "");
       document.getElementById("photo").src = ad.photo;
-      document.getElementById("photo").alt = ad.title.replace(/<[^>]+>/g, "");
+      document.getElementById("photo").alt = plainTitle;
       document.getElementById("title").innerHTML = ad.title;
       document.getElementById("price").textContent = ad.price;
       document.getElementById("lead").textContent = ad.lead;
-      document.getElementById("seller").textContent = ad.seller;
-      document.getElementById("sellerNote").textContent = ad.sellerNote;
+      document.getElementById("city").textContent = ad.city;
+      document.getElementById("sellerFace").textContent = ad.seller;
+      document.getElementById("factsPreview").textContent = ad.chips.join(" · ");
+      document.getElementById("chips").innerHTML = ad.chips.map((chip) => `<span>${chip}</span>`).join("");
       document.getElementById("facts").innerHTML = ad.facts
-        .map(([k, v]) => `<div class="fact"><span>${k}</span><b>${v}</b></div>`)
+        .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
         .join("");
-      document.querySelector(".back").href = ad.back;
-      document.querySelector(".site-header .hero-link").href = ad.back;
+      document.getElementById("back").href = ad.back;
 
-      function soon() {
-        alert("Ez előnézet. Az üzenet és a hívás még nem él.");
+      if (ad.kind === "lot") {
+        document.getElementById("kicker").textContent = "Élő licit";
+        document.getElementById("kickerDot").className = "dot-live";
+        document.getElementById("priceTag").textContent = "Élő licit";
+        document.getElementById("priceLbl").textContent = "Aktuális ár";
+        document.getElementById("chatBar").hidden = true;
+        document.getElementById("sellerCard").hidden = true;
       }
-      document.getElementById("callBtn").addEventListener("click", soon);
-      document.getElementById("msgBtn").addEventListener("click", soon);
+
+      document.getElementById("factsToggle").addEventListener("click", () => {
+        const fold = document.getElementById("factsFold");
+        const open = fold.classList.toggle("is-open");
+        document.getElementById("factsToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const menu = document.getElementById("menu");
+      menuBtn.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      function soon(message) {
+        alert(message);
+      }
+      document.getElementById("shareBtn").addEventListener("click", () => {
+        soon("Ez előnézet. A megosztás később ugyanúgy működik.");
+      });
+      document.getElementById("chatBtn").addEventListener("click", () => {
+        soon("Ez előnézet. A chat később ugyanúgy működik. Hívni az eladó válasza után lehet.");
+      });
+      document.querySelectorAll("[data-soon]").forEach((el) => {
+        el.addEventListener("click", (event) => {
+          event.preventDefault();
+          soon("Ez előnézet. Ez a rész később ugyanúgy működik.");
+        });
+      });
     </script>
+    <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ad-msg-formbar[hidden],.seller-card[hidden]{display:none}</style>
   </body>
 </html>
