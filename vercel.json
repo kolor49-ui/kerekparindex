@@ -10,5 +10,83 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/0.0",
+      "destination": "https://kerekparindex-motor.vercel.app/0.0"
+    },
+    {
+      "source": "/0.0/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/0.0/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/_next/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/api/:path*"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/auth/:path*"
+    },
+    {
+      "source": "/icons/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/icons/:path*"
+    },
+    {
+      "source": "/responsive-teszt/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/responsive-teszt/:path*"
+    },
+    {
+      "source": "/logo/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/logo/:path*"
+    },
+    {
+      "source": "/images/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/images/:path*"
+    },
+    {
+      "source": "/videos/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/videos/:path*"
+    },
+    {
+      "source": "/licit",
+      "destination": "https://kerekparindex-motor.vercel.app/licit"
+    },
+    {
+      "source": "/licit/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/licit/:path*"
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "https://kerekparindex-motor.vercel.app/manifest.webmanifest"
+    },
+    {
+      "source": "/sw.js",
+      "destination": "https://kerekparindex-motor.vercel.app/sw.js"
+    },
+    {
+      "source": "/site-belepes",
+      "destination": "https://kerekparindex-motor.vercel.app/site-belepes"
+    },
+    {
+      "source": "/uj-jelszo",
+      "destination": "https://kerekparindex-motor.vercel.app/uj-jelszo"
+    },
+    {
+      "source": "/jelszo-visszaallitas",
+      "destination": "https://kerekparindex-motor.vercel.app/jelszo-visszaallitas"
+    },
+    {
+      "source": "/p/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/p/:path*"
+    },
+    {
+      "source": "/meghivo/:path*",
+      "destination": "https://kerekparindex-motor.vercel.app/meghivo/:path*"
+    }
   ]
 }
