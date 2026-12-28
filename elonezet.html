@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <title>Hirdetések · Kerékpárindex előnézet</title>
+    <link rel="stylesheet" href="/css/elonezet.css" />
+  </head>
+  <body>
+    <p class="note">Előnézet · minta hirdetések · a mostani kezdőlap ettől nem változik</p>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="logo" href="/elonezet">KERÉKPÁR<span>INDEX</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menuBtn">
+          <span class="sr">Menü</span>
+          <i></i><i></i><i></i>
+        </button>
+      </div>
+      <nav class="menu" id="menu">
+        <a href="/elonezet">Hirdetések</a>
+        <a href="/elonezet?lista=licitek">Licitek</a>
+        <a href="/">Mostani Kerékpárindex</a>
+      </nav>
+    </header>
+
+    <div class="page">
+      <section class="hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7z" /></svg>
+              <span>Gyors · Egyszerű · Kényelmes</span>
+            </div>
+            <h1>Hirdetés vagy<br /><span>élő licit.</span></h1>
+            <p class="lede">
+              Böngéssz a fix áras bringák között, vagy nézd az élő liciteket. Ez előnézet, valódi feladás még nincs.
+            </p>
+            <div class="hero-ctas">
+              <button class="cta primary" type="button" id="sellHint">Eladnám a bringámat</button>
+              <a class="hero-link" href="#lista">Hirdetések</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="lista">
+        <div class="home-top">
+          <div class="mode" id="modeLabel">Fix ár</div>
+          <div class="tabs" role="tablist" aria-label="Lista">
+            <button class="tab on" type="button" role="tab" id="tabAds" aria-selected="true">Hirdetések</button>
+            <button class="tab" type="button" role="tab" id="tabLots" aria-selected="false">Licitek</button>
+          </div>
+        </div>
+
+        <div class="lot-grid" id="adsGrid">
+          <a class="lot-card" href="/elonezet-adatlap?id=giant">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/aero.jpg" alt="Giant trekking kerékpár" />
+              <span class="ad-price-tab">289 000 Ft</span>
+            </div>
+            <div class="lot-body">
+              <h3>Giant · Trekking · <span>2022</span></h3>
+              <div class="meta"><span>Trekking · M</span><span class="meta-loc">Budapest</span></div>
+            </div>
+          </a>
+          <a class="lot-card" href="/elonezet-adatlap?id=rose">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/rose.jpg" alt="Rose gravel kerékpár" />
+              <span class="ad-price-tab">419 000 Ft</span>
+            </div>
+            <div class="lot-body">
+              <h3>Rose · Gravel · <span>2023</span></h3>
+              <div class="meta"><span>Gravel · L</span><span class="meta-loc">Gödöllő</span></div>
+            </div>
+          </a>
+          <a class="lot-card" href="/elonezet-adatlap?id=bosch">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/city.jpg" alt="Bosch városi e-bike" />
+              <span class="ad-price-tab">649 000 Ft</span>
+            </div>
+            <div class="lot-body">
+              <h3>Bosch · Városi e-bike · <span>2024</span></h3>
+              <div class="meta"><span>E-bike · M</span><span class="meta-loc">Budapest</span></div>
+            </div>
+          </a>
+          <a class="lot-card" href="/elonezet-adatlap?id=gazelle">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/trekking.jpg" alt="Gazelle trekking kerékpár" />
+              <span class="ad-price-tab">329 000 Ft</span>
+            </div>
+            <div class="lot-body">
+              <h3>Gazelle · Trekking · <span>2021</span></h3>
+              <div class="meta"><span>Trekking · L</span><span class="meta-loc">Győr</span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="lot-grid" id="lotsGrid" hidden>
+          <a class="lot-card" href="/elonezet-adatlap?id=licit-bosch">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/city.jpg" alt="Bosch városi e-bike licit" />
+              <span class="lot-badge"><i class="dot-live"></i>Élő</span>
+              <span class="tab-clock">1ó 18p<small>Hátralévő idő</small></span>
+            </div>
+            <div class="lot-body">
+              <h3>Bosch · Városi e-bike · <span>2023</span></h3>
+              <div class="meta"><span>Jelenlegi ár 512 000 Ft</span><span class="meta-loc">Budapest</span></div>
+            </div>
+          </a>
+          <a class="lot-card" href="/elonezet-adatlap?id=licit-kuota">
+            <div class="lot-media">
+              <img src="/elonezet/kepek/road.jpg" alt="Kuota országúti kerékpár licit" />
+              <span class="lot-badge"><i class="dot-live"></i>Élő</span>
+              <span class="tab-clock">3ó 40p<small>Hátralévő idő</small></span>
+            </div>
+            <div class="lot-body">
+              <h3>Kuota · Országúti · <span>2020</span></h3>
+              <div class="meta"><span>Jelenlegi ár 186 000 Ft</span><span class="meta-loc">Szeged</span></div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const menu = document.getElementById("menu");
+      menuBtn.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      const adsGrid = document.getElementById("adsGrid");
+      const lotsGrid = document.getElementById("lotsGrid");
+      const tabAds = document.getElementById("tabAds");
+      const tabLots = document.getElementById("tabLots");
+      const modeLabel = document.getElementById("modeLabel");
+
+      function show(list) {
+        const lots = list === "lots";
+        adsGrid.hidden = lots;
+        lotsGrid.hidden = !lots;
+        tabAds.classList.toggle("on", !lots);
+        tabLots.classList.toggle("on", lots);
+        tabAds.setAttribute("aria-selected", lots ? "false" : "true");
+        tabLots.setAttribute("aria-selected", lots ? "true" : "false");
+        modeLabel.textContent = lots ? "Élő" : "Fix ár";
+        modeLabel.classList.toggle("live", lots);
+        const url = new URL(location.href);
+        if (lots) url.searchParams.set("lista", "licitek");
+        else url.searchParams.delete("lista");
+        history.replaceState(null, "", url);
+      }
+
+      tabAds.addEventListener("click", () => show("ads"));
+      tabLots.addEventListener("click", () => show("lots"));
+      if (new URLSearchParams(location.search).get("lista") === "licitek") show("lots");
+
+      document.getElementById("sellHint").addEventListener("click", () => {
+        alert("Ez előnézet. A feladás még nem él.");
+      });
+    </script>
+    <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+  </body>
+</html>
